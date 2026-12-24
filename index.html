@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Lissy Shajahan | Transformational Coach &amp; Consultant Psychologist</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0B132B',
+            navyLight: '#131E3A',
+            royal: '#1C2D5A',
+            gold: '#D4AF37',
+            goldLight: '#F3DF98',
+            cream: '#FAF8F5',
+            ink: '#1E2433'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- GSAP & ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #FAF8F5;
+      color: #1E2433;
+      overflow-x: hidden;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(120deg, #D4AF37 0%, #F3DF98 50%, #C59B27 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-20px) scale(1.04); }
+    }
+    .orb-1 { animation: floatSlow 9s ease-in-out infinite; }
+    .orb-2 { animation: floatSlow 12s ease-in-out infinite reverse; }
+
+    .luxury-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .luxury-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -15px rgba(11, 19, 43, 0.16);
+      border-color: rgba(212, 175, 55, 0.6);
+    }
+
+    .img-zoom {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .img-frame:hover .img-zoom {
+      transform: scale(1.05);
+    }
+
+    .nav-scrolled {
+      background: rgba(11, 19, 43, 0.94);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .reveal, .hero-stagger {
+      will-change: transform, opacity;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0B132B; }
+    ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold selection:text-navy">
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#home" class="font-serif text-xl md:text-2xl tracking-wide font-semibold">
+        Dr. <span class="text-gold">Lissy Shajahan</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium tracking-wide text-white/85">
+        <a href="#about" class="hover:text-gold transition-colors">About</a>
+        <a href="#story" class="hover:text-gold transition-colors">Story</a>
+        <a href="#credentials" class="hover:text-gold transition-colors">Credentials</a>
+        <a href="#programs" class="hover:text-gold transition-colors">Programs</a>
+        <a href="#awards" class="hover:text-gold transition-colors">Awards</a>
+        <a href="#books" class="hover:text-gold transition-colors">Books</a>
+        <a href="#contact" class="px-5 py-2 rounded-full border border-gold/70 text-gold hover:bg-gold hover:text-navy transition-all">Contact</a>
+      </nav>
+
+      <button id="menuBtn" type="button" aria-label="Open menu" class="lg:hidden p-2 text-gold focus:outline-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden lg:hidden bg-navy/95 backdrop-blur-md border-t border-white/10 px-6 py-5 space-y-3 text-sm">
+      <a href="#about" class="block py-1.5 text-white/90 hover:text-gold">About</a>
+      <a href="#story" class="block py-1.5 text-white/90 hover:text-gold">Story</a>
+      <a href="#credentials" class="block py-1.5 text-white/90 hover:text-gold">Credentials</a>
+      <a href="#programs" class="block py-1.5 text-white/90 hover:text-gold">Programs</a>
+      <a href="#awards" class="block py-1.5 text-white/90 hover:text-gold">Awards</a>
+      <a href="#books" class="block py-1.5 text-white/90 hover:text-gold">Books</a>
+      <a href="#contact" class="block py-2 text-center rounded-full bg-gold text-navy font-semibold mt-2">Contact</a>
+    </div>
+  </header>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section id="home" class="relative min-h-screen bg-navy text-white flex items-center pt-28 pb-20 overflow-hidden">
+    <div class="orb-1 absolute top-20 -left-24 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="orb-2 absolute bottom-10 -right-24 w-[28rem] h-[28rem] bg-royal/50 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-12 gap-12 items-center relative z-10">
+      <div class="lg:col-span-7 space-y-6">
+        <!-- <p class="hero-stagger inline-block text-xs md:text-sm uppercase tracking-[0.28em] text-gold font-medium border-b border-gold/40 pb-2">
+          www.lissyshajahan.com
+        </p> -->
+
+        <h1 class="hero-stagger font-serif text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight">
+          Dr. Lissy <span class="gold-gradient-text">Shajahan</span>
+        </h1>
+
+        <p class="hero-stagger text-lg sm:text-xl text-goldLight/95 font-medium">
+          Transformational Coach | Mentor of Coaches | Consultant Psychologist
+        </p>
+
+        <p class="hero-stagger text-white/80 text-base sm:text-lg leading-relaxed max-w-2xl">
+          Dr. Lissy Shajahan is an International Master Life Coach, consultant psychologist, and mental health promoter specializing in transformation, performance, and behavioral excellence. She not only transforms lives but also creates life coaches training and mentoring individuals to build successful coaching careers. She empowers people to break through internal limitations, gain clarity and achieve lasting personal and professional growth. Through her structured, results-driven methodologies, she has guided hundreds of aspiring coaches to become confident and successful professionals.
+        </p>
+
+        <div class="hero-stagger flex flex-wrap gap-4 pt-3">
+          <a href="#programs" class="px-7 py-3.5 rounded-full bg-gold text-navy font-semibold hover:bg-goldLight transition-all shadow-lg shadow-gold/20">
+            Explore Programs
+          </a>
+          <a href="#contact" class="px-7 py-3.5 rounded-full border border-white/25 text-white hover:border-gold hover:text-gold transition-all">
+            Get in Touch
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Portrait Photo Frame -->
+      <div class="lg:col-span-5 hero-stagger">
+        <div class="relative mx-auto max-w-md">
+          <div class="absolute -inset-3 rounded-[2rem] border border-gold/40 translate-x-2 translate-y-2 pointer-events-none"></div>
+          <div class="img-frame relative rounded-[2rem] overflow-hidden border border-gold/30 shadow-2xl bg-navyLight aspect-[4/5]">
+            <img src="media/1.jpg" alt="Dr. Lissy Shajahan" class="img-zoom w-full h-full object-cover object-top" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy via-navy/70 to-transparent p-6">
+              <p class="font-serif italic text-sm leading-relaxed text-white/95">
+                "As a psychologist, I use evidence-based interventions and strategies to assist clients to find solutions to the issues that have been troubling them across a wide range of areas."
+              </p>
+              <p class="font-serif text-gold text-base mt-2">— Dr. Lissy Shajahan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EXPERIENCE COUNTERS ===================== -->
+  <section class="relative -mt-10 z-20 px-6">
+    <div class="max-w-6xl mx-auto bg-white rounded-3xl shadow-xl border border-gold/20 p-8 md:p-10 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+      <div class="reveal">
+        <p class="font-serif text-4xl md:text-5xl font-bold text-navy"><span class="counter" data-target="15">15</span>+</p>
+        <p class="text-xs uppercase tracking-wider text-ink/70 mt-2 font-medium">Years in Training</p>
+      </div>
+      <div class="reveal">
+        <p class="font-serif text-4xl md:text-5xl font-bold text-navy"><span class="counter" data-target="20">20</span>+</p>
+        <p class="text-xs uppercase tracking-wider text-ink/70 mt-2 font-medium">Years Coaching &amp; Mentoring</p>
+      </div>
+      <div class="reveal">
+        <p class="font-serif text-4xl md:text-5xl font-bold text-navy"><span class="counter" data-target="25">25</span>+</p>
+        <p class="text-xs uppercase tracking-wider text-ink/70 mt-2 font-medium">Years Social Work Experience</p>
+      </div>
+      <div class="reveal">
+        <p class="font-serif text-4xl md:text-5xl font-bold text-navy"><span class="counter" data-target="15">15</span>+</p>
+        <p class="text-xs uppercase tracking-wider text-ink/70 mt-2 font-medium">Years Counseling &amp; Behavioral Transformation</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+      <!-- About Portrait -->
+      <div class="lg:col-span-5 reveal">
+        <div class="img-frame rounded-3xl overflow-hidden shadow-xl border border-gold/30 aspect-[4/5] bg-navyLight">
+          <img src="media/2.jpg" alt="Dr. Lissy Shajahan Portrait" class="img-zoom w-full h-full object-cover object-top" />
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 reveal space-y-6">
+        <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Transform Your Life &amp; Live Your Dream</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-navy leading-tight">
+          Mind Mastery &amp; Behavioral Excellence
+        </h2>
+        <p class="text-ink/80 leading-relaxed text-base md:text-lg">
+          Dr. Lissy Shajahan is an enthusiastic trainer for the subject of mind mastery. She is also a consultant Psychologist, celebrity coach, behavioral training specialist and performance coach of teenagers, youth, family, teachers, corporate professionals, media and sports stars. Her role is to spread happiness by awakening everyone to their true potential by teaching them mind power and the techniques of positive attitude.
+        </p>
+        <blockquote class="border-l-4 border-gold pl-5 py-1 italic text-ink/85 font-serif text-lg">
+          "I combine many techniques ranging from straightforward performance coaching, to the most effective psychological and energetic methods, together with my own unique methods. I adapt your program according to your unique style of learning and personality taking into consideration what you want to achieve and what you need to let go of in order to do that."
+        </blockquote>
+
+        <div class="rounded-3xl bg-navy text-white p-7 shadow-xl border border-gold/20 mt-4">
+          <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold mb-2">What Dr. Lissy Shajahan Says</p>
+          <p class="font-serif italic text-lg md:text-xl leading-relaxed text-white/95">
+            "As one of the leading life coaches in the country, I hold a very strong work ethic. Anyone can qualify and become a coach, but I believe that to have an exceptional life, you need an exceptional coach. This is a person who will go that extra mile. Who will see your potential."
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STORY OF MY LIFE ===================== -->
+  <section id="story" class="py-24 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Journey</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-navy mt-2">Story of My Life</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="reveal luxury-card rounded-3xl bg-cream p-8 border border-navy/10">
+          <span class="text-xs font-semibold uppercase tracking-widest text-gold">01</span>
+          <h3 class="font-serif text-2xl font-bold text-navy mt-2 mb-3">Foundation in Learning</h3>
+          <p class="text-ink/80 leading-relaxed">
+            Driven by curiosity and ambition, Dr. Lissy Shajahan developed a deep passion for learning early in life. She continued her academic journey by pursuing her MA, establishing that personal circumstances do not define professional potential.
+          </p>
+        </div>
+
+        <div class="reveal luxury-card rounded-3xl bg-cream p-8 border border-navy/10">
+          <span class="text-xs font-semibold uppercase tracking-widest text-gold">02</span>
+          <h3 class="font-serif text-2xl font-bold text-navy mt-2 mb-3">Clinical &amp; Public Service</h3>
+          <p class="text-ink/80 leading-relaxed">
+            While serving in a prestigious Government (PSC) position, she balanced the demands of motherhood and a full-time career with a relentless pursuit of knowledge earning her MSc in Psychology and her Master of Social Work (MSW). This period solidified her belief that mental "updates" are a necessity for growth.
+          </p>
+        </div>
+
+        <div class="reveal luxury-card rounded-3xl bg-cream p-8 border border-navy/10">
+          <span class="text-xs font-semibold uppercase tracking-widest text-gold">03</span>
+          <h3 class="font-serif text-2xl font-bold text-navy mt-2 mb-3">Literary Impact &amp; Thought Leadership</h3>
+          <p class="text-ink/80 leading-relaxed">
+            Dr. Lissy expanded her reach by authoring three influential books: Life Skills, Personal Branding, and Shepreneur. These works serve as a clinical blueprint for thousands, documenting her transition from a clinical practitioner to a recognized authority in personal transformation.
+          </p>
+        </div>
+
+        <div class="reveal luxury-card rounded-3xl bg-cream p-8 border border-navy/10">
+          <span class="text-xs font-semibold uppercase tracking-widest text-gold">04</span>
+          <h3 class="font-serif text-2xl font-bold text-navy mt-2 mb-3">Doctorate &amp; Mentorship</h3>
+          <p class="text-ink/80 leading-relaxed">
+            Achieving her Doctorate in Positive Psychology, Dr. Lissy shifted her focus to high-level transformation. Today, she serves as a strategic mentor for business leaders, celebrities, and aspiring professionals, providing the clinical depth required for those ready to master their lives and lead others.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CREDENTIALS ===================== -->
+  <section id="credentials" class="py-24 px-6 bg-cream">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Profile &amp; Authority</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-navy mt-2">
+          Education, Certifications &amp; Leadership
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+        <div class="reveal luxury-card rounded-3xl bg-white p-8 border border-navy/10">
+          <h3 class="font-serif text-2xl font-bold text-navy mb-5 flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold"></span> Academic Qualifications
+          </h3>
+          <ul class="space-y-2.5 text-ink/85 text-sm md:text-base">
+            <li>• PhD. in Psychology</li>
+            <li>• MSc Psychology</li>
+            <li>• MA (Psychology, Economics)</li>
+            <li>• MS Psychotherapy and Counseling</li>
+            <li>• MSW</li>
+            <li>• PG Dip. Counseling and Psychology Counseling</li>
+            <li>• PG Diploma Clinical Counseling</li>
+            <li>• MMTTP Trainers Training</li>
+            <li>• Diploma in Counseling</li>
+            <li>• Diploma in Premarital Counseling</li>
+            <li>• Diploma in Advanced Counseling Skills</li>
+            <li>• The Sivananda Yoga Int. Teachers' Training</li>
+            <li>• Healium Life International Trainer</li>
+            <li>• HYL Licensed Faculty Louise Hay Institute USA</li>
+            <li>• NLP Coach Master Facilitator Conscious Academy USA</li>
+          </ul>
+        </div>
+
+        <div class="reveal luxury-card rounded-3xl bg-white p-8 border border-navy/10">
+          <h3 class="font-serif text-2xl font-bold text-navy mb-5 flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold"></span> Certifications &amp; Highlights
+          </h3>
+          <ul class="space-y-2.5 text-ink/85 text-sm md:text-base">
+            <li>• Counselor in MSW, MA, MSc (CFT) – IGNOU</li>
+            <li>• Certified Heal Your Life International Trainer from Louise Hay Institute USA</li>
+            <li>• Certified NLP Practitioner from Conscious Academy USA</li>
+            <li>• Certified Trainer - Govt. of India</li>
+            <li>• Certified Trainer, Induction Training Program, Govt. of India</li>
+            <li>• Certified TA Consultant - Govt. of Kerala</li>
+            <li>• Certified TNA Consultant by IMG Tvm, Govt. of Kerala</li>
+            <li>• Certified Trainer of MINDS</li>
+            <li>• International Healing Life Trainer</li>
+            <li>• Mentor Training Director – Freedom Business Network</li>
+          </ul>
+        </div>
+
+        <div class="reveal luxury-card rounded-3xl bg-white p-8 border border-navy/10">
+          <h3 class="font-serif text-2xl font-bold text-navy mb-5 flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold"></span> Leadership &amp; Institutional Roles
+          </h3>
+          <ul class="space-y-2.5 text-ink/85 text-sm md:text-base">
+            <li>• President, Association of Counsellors and Mentors, Kerala</li>
+            <li>• State President, Mathrubhumi Grihalakshmi Vedi</li>
+            <li>• State Executive Member, Mathrubhumi Grihalakshmi Vedhi</li>
+            <li>• President, All Kerala Counsellors and Mentors Forum</li>
+            <li>• Associate Mind Power Trainer by Lifeline Foundation</li>
+            <li>• Consultant Psychologist, Wellness Hospital, Kochi</li>
+            <li>• Faculty, Kerala State Women's Development Corporation</li>
+            <li>• Faculty &amp; Premarital Trainer – Vanitha Commission, Minority Department</li>
+            <li>• Member of District Co-ordination Committee of Women and Children</li>
+            <li>• Audition Judge and Groomer – Mrs. Global, Mrs. Kerala</li>
+            <li>• Training Director of JCI Kollam Dream City</li>
+            <li>• Columnist - Emirates Beats UAE</li>
+          </ul>
+        </div>
+
+        <div class="reveal luxury-card rounded-3xl bg-white p-8 border border-navy/10">
+          <h3 class="font-serif text-2xl font-bold text-navy mb-5 flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold"></span> Training Experience &amp; Skills
+          </h3>
+          <p class="text-xs uppercase tracking-wider text-gold font-semibold mb-2">Training Experience</p>
+          <ul class="space-y-1.5 text-ink/85 text-sm md:text-base mb-5">
+            <li>• Mrs. Kerala (Mathrubhumi, Espanio Events / Grihalakshmi)</li>
+            <li>• Mrs. Global (Espanio Events)</li>
+            <li>• Sundarikutty 2021, 2022</li>
+            <li>• Onam Malayali Manka 2021</li>
+            <li>• Mrs. Malayali Groomer Dwaye 2017</li>
+            <li>• Groomer, Face of Kerala 2016</li>
+          </ul>
+
+          <p class="text-xs uppercase tracking-wider text-gold font-semibold mb-2">Skills</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-cream border border-navy/10 text-xs font-medium">Mentoring</span>
+            <span class="px-3 py-1 rounded-full bg-cream border border-navy/10 text-xs font-medium">Celebrity Coaching</span>
+            <span class="px-3 py-1 rounded-full bg-cream border border-navy/10 text-xs font-medium">Business Coaching</span>
+            <span class="px-3 py-1 rounded-full bg-cream border border-navy/10 text-xs font-medium">Life Coaching Graduation Program</span>
+            <span class="px-3 py-1 rounded-full bg-cream border border-navy/10 text-xs font-medium">Women Enlightenment Program</span>
+            <span class="px-3 py-1 rounded-full bg-cream border border-navy/10 text-xs font-medium">Wealth Decode</span>
+            <span class="px-3 py-1 rounded-full bg-cream border border-navy/10 text-xs font-medium">Abundance Mastery</span>
+            <span class="px-3 py-1 rounded-full bg-cream border border-navy/10 text-xs font-medium">Internship for Psychology Students</span>
+            <span class="px-3 py-1 rounded-full bg-cream border border-navy/10 text-xs font-medium">Students Coach &amp; Parenting Coach</span>
+            <span class="px-3 py-1 rounded-full bg-cream border border-navy/10 text-xs font-medium">Lifeskills &amp; 30+ Micro Niches</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== POPULAR PROGRAMS & COACHING ===================== -->
+  <section id="programs" class="py-24 px-6 bg-navy text-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-12 gap-10 items-center mb-14">
+        <div class="lg:col-span-7 reveal">
+          <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Coaching Ecosystem</p>
+          <h2 class="font-serif text-4xl md:text-5xl font-bold mt-2">Popular Programs &amp; Coaching</h2>
+          <p class="text-white/75 mt-4 leading-relaxed">
+            Lissy Shajahan has over 15 years of progressive experience in the multinational corporate world and extensive experience in organisational development, professional development training and leadership grooming. Dr. Lissy Shajahan offers a comprehensive coaching ecosystem designed to address every dimension of personal and professional growth.
+          </p>
+        </div>
+        <div class="lg:col-span-5 reveal">
+          <div class="img-frame rounded-3xl overflow-hidden border border-gold/30 shadow-2xl aspect-[16/10] bg-navyLight">
+            <img src="media/3.jpg" alt="Dr. Lissy Shajahan Coaching Session" class="img-zoom w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal rounded-3xl bg-navyLight border border-gold/25 p-7 mb-14">
+        <h3 class="font-serif text-xl text-gold mb-4">Training and Consulting Areas</h3>
+        <div class="flex flex-wrap gap-2.5 text-xs md:text-sm">
+          <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">Family-marriage counseling &amp; mediation</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">Marriage guidance &amp; preparation</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">Couple counseling &amp; grooming</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">Child and student development program</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">Teens development program</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">Career guidance &amp; counseling</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">Behavior modification program</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">Mind fitness &amp; essential skills coaching</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">Fertility counseling and guidance</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-gold/15 border border-gold/30 text-goldLight">Coaching Mastery</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-gold/15 border border-gold/30 text-goldLight">Life Coach Certification</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-gold/15 border border-gold/30 text-goldLight">Awakening Program for Women</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-gold/15 border border-gold/30 text-goldLight">Shepreneur &amp; Vibration Mastery</span>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="reveal luxury-card rounded-2xl bg-navyLight/90 border border-white/10 p-7">
+          <h3 class="font-serif text-xl text-gold mb-3">One to One Mentoring</h3>
+          <p class="text-white/75 text-sm leading-relaxed">
+            This personalized mentoring program offers focused guidance based on your unique challenges and goals. It provides a supportive space to discuss your concerns, gain clarity, and receive practical direction to improve different areas of your life at your own pace.
+          </p>
+        </div>
+        <div class="reveal luxury-card rounded-2xl bg-navyLight/90 border border-white/10 p-7">
+          <h3 class="font-serif text-xl text-gold mb-3">Heal The Life – Inner Child Healing</h3>
+          <p class="text-white/75 text-sm leading-relaxed">
+            This program helps you explore and heal emotional patterns rooted in childhood experiences. It gently guides you to understand your feelings, release past pain, and rebuild a sense of self-worth, allowing you to move forward with more emotional balance and healthier relationships.
+          </p>
+        </div>
+        <div class="reveal luxury-card rounded-2xl bg-navyLight/90 border border-white/10 p-7">
+          <h3 class="font-serif text-xl text-gold mb-3">Life Coaching</h3>
+          <p class="text-white/75 text-sm leading-relaxed">
+            This program is designed for individuals who aspire to build a successful career in coaching and personal development. It focuses on mindset transformation, practical coaching frameworks, and real-world application to help participants develop the skills, confidence, and clarity needed to guide others and create meaningful impact.
+          </p>
+        </div>
+        <div class="reveal luxury-card rounded-2xl bg-navyLight/90 border border-white/10 p-7">
+          <h3 class="font-serif text-xl text-gold mb-3">Manifestation Mastery Course</h3>
+          <p class="text-white/75 text-sm leading-relaxed">
+            This program focuses on shaping your thoughts and beliefs to align with your goals. It introduces simple techniques such as visualization and mindset shifts, helping you stay motivated, focused, and consistent while working toward creating the outcomes you want in life.
+          </p>
+        </div>
+        <div class="reveal luxury-card rounded-2xl bg-navyLight/90 border border-white/10 p-7">
+          <h3 class="font-serif text-xl text-gold mb-3">One to One Mentoring – Coaching for Celebrities</h3>
+          <p class="text-white/75 text-sm leading-relaxed">
+            This advanced mentoring program offers deeper, more consistent support with greater personal attention. It is designed for individuals seeking focused guidance on major life or career goals, helping you make meaningful progress through structured sessions and ongoing support.
+          </p>
+        </div>
+        <div class="reveal luxury-card rounded-2xl bg-navyLight/90 border border-white/10 p-7">
+          <h3 class="font-serif text-xl text-gold mb-3">Storytelling Coach</h3>
+          <p class="text-white/75 text-sm leading-relaxed">
+            This program helps you develop the ability to communicate ideas through clear and engaging storytelling. It focuses on structuring your thoughts, expressing experiences effectively, and building confidence so you can connect better with your audience in both personal and professional settings.
+          </p>
+        </div>
+        <div class="reveal luxury-card rounded-2xl bg-navyLight/90 border border-white/10 p-7">
+          <h3 class="font-serif text-xl text-gold mb-3">Ubuntu Hour</h3>
+          <p class="text-white/75 text-sm leading-relaxed">
+            This is a guided group session that creates a safe and open space for sharing experiences and listening to others. It encourages mutual support, understanding, and connection, helping participants feel heard while learning from different perspectives in a respectful environment.
+          </p>
+        </div>
+        <div class="reveal luxury-card rounded-2xl bg-navyLight/90 border border-white/10 p-7">
+          <h3 class="font-serif text-xl text-gold mb-3">FBN ECCA Level 1</h3>
+          <p class="text-white/75 text-sm leading-relaxed">
+            This foundational program introduces you to the basic concepts and practices of coaching. It is designed to help you understand key coaching principles, build essential skills, and develop a structured approach if you are interested in learning or beginning a journey in coaching.
+          </p>
+        </div>
+        <div class="reveal luxury-card rounded-2xl bg-navyLight/90 border border-white/10 p-7">
+          <h3 class="font-serif text-xl text-gold mb-3">Internship for Psychology Students</h3>
+          <p class="text-white/75 text-sm leading-relaxed">
+            This program supports you in gaining clarity about your goals and building a stronger, more focused mindset. Through guided sessions, you learn to overcome confusion, improve decision-making, and take consistent steps toward creating a more balanced and purposeful personal and professional life.
+          </p>
+        </div>
+        <div class="reveal luxury-card rounded-2xl bg-navyLight/90 border border-white/10 p-7">
+          <h3 class="font-serif text-xl text-gold mb-3">TTP - Train The Trainers</h3>
+          <p class="text-white/75 text-sm leading-relaxed">
+            This program is designed for individuals who want to become effective trainers or coaches. It covers essential skills like communication, presentation, and group facilitation, helping you build confidence and deliver structured sessions that engage and guide others successfully.
+          </p>
+        </div>
+        <div class="reveal luxury-card rounded-2xl bg-navyLight/90 border border-white/10 p-7">
+          <h3 class="font-serif text-xl text-gold mb-3">Celebrity Coaching</h3>
+          <p class="text-white/75 text-sm leading-relaxed">
+            This program supports individuals who are in the public eye or building a personal brand. It focuses on confidence, communication, and mindset, helping you handle visibility, expectations, and pressure while maintaining a strong and authentic personal presence.
+          </p>
+        </div>
+        <div class="reveal luxury-card rounded-2xl bg-navyLight/90 border border-white/10 p-7">
+          <h3 class="font-serif text-xl text-gold mb-3">Spiritual Coaching</h3>
+          <p class="text-white/75 text-sm leading-relaxed">
+            This program encourages deeper self-awareness and inner growth. It helps you reflect on your values, purpose, and personal journey, offering simple practices that support emotional balance, clarity, and a more meaningful connection with yourself and your life direction.
+          </p>
+        </div>
+        <div class="reveal luxury-card rounded-2xl bg-navyLight/90 border border-white/10 p-7">
+          <h3 class="font-serif text-xl text-gold mb-3">Meditation Coaching – 3 Months</h3>
+          <p class="text-white/75 text-sm leading-relaxed">
+            This program offers structured guidance in meditation practices over three months. It helps you develop consistency, reduce stress, improve focus, and build a calmer mindset, making it easier to manage daily challenges with greater awareness and emotional stability.
+          </p>
+        </div>
+        <div class="reveal luxury-card rounded-2xl bg-navyLight/90 border border-white/10 p-7 md:col-span-2">
+          <h3 class="font-serif text-xl text-gold mb-3">Life Skill Coaching – 2 Months</h3>
+          <p class="text-white/75 text-sm leading-relaxed">
+            This program focuses on strengthening everyday life skills such as communication, emotional awareness, and decision-making. It helps you handle real-world situations with more confidence and clarity, improving both your personal interactions and overall ability to manage responsibilities.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RECOGNITION & AWARDS ===================== -->
+  <section id="awards" class="py-24 px-6 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Honors</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-navy mt-2">Recognition &amp; Awards</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <!-- Featured Award Photo -->
+        <div class="lg:col-span-4 reveal">
+          <div class="img-frame rounded-3xl overflow-hidden shadow-xl border border-gold/30 aspect-[3/4] bg-navy">
+            <img src="media/4.jpg" alt="NEXIS UAE WICON Award - Dr. Lissy Shajahan" class="img-zoom w-full h-full object-cover" />
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 grid sm:grid-cols-2 gap-5">
+          <div class="reveal luxury-card rounded-2xl bg-cream p-6 border border-navy/10">
+            <p class="text-gold text-xl mb-2">★</p>
+            <p class="font-semibold text-navy">NEXIS UAE WICON Awards</p>
+            <p class="text-xs text-ink/70 mt-1">Distinguished Contribution to Human Empowerment &amp; Social Well-Being • Emirati Women's Day Dubai (30 August)</p>
+          </div>
+          <div class="reveal luxury-card rounded-2xl bg-cream p-6 border border-navy/10">
+            <p class="text-gold text-xl mb-2">★</p>
+            <p class="font-semibold text-navy">URF Global Awards 2023 Dubai</p>
+            <p class="text-xs text-ink/70 mt-1">URF Hall of Fame • Dubai Sheraton Creek Hotel (12 March 2023)</p>
+          </div>
+          <div class="reveal luxury-card rounded-2xl bg-cream p-6 border border-navy/10">
+            <p class="text-gold text-xl mb-2">★</p>
+            <p class="font-semibold text-navy">Vanitha Ratnam Award 2019</p>
+            <p class="text-xs text-ink/70 mt-1">Pravasi Express Singapore</p>
+          </div>
+          <div class="reveal luxury-card rounded-2xl bg-cream p-6 border border-navy/10">
+            <p class="text-gold text-xl mb-2">★</p>
+            <p class="font-semibold text-navy">Coaching Experience Award</p>
+            <p class="text-xs text-ink/70 mt-1">BisGATE • Personal Brand Strategist Award</p>
+          </div>
+          <div class="reveal luxury-card rounded-2xl bg-cream p-6 border border-navy/10">
+            <p class="text-gold text-xl mb-2">★</p>
+            <p class="font-semibold text-navy">Ondasperon Motivation Award</p>
+            <p class="text-xs text-ink/70 mt-1">Branding Kerala.com</p>
+          </div>
+          <div class="reveal luxury-card rounded-2xl bg-cream p-6 border border-navy/10">
+            <p class="text-gold text-xl mb-2">★</p>
+            <p class="font-semibold text-navy">Mathrubhumi Grihalakshmi Award</p>
+            <p class="text-xs text-ink/70 mt-1">Leadership &amp; Social Impact</p>
+          </div>
+          <div class="reveal luxury-card rounded-2xl bg-cream p-6 border border-navy/10">
+            <p class="text-gold text-xl mb-2">★</p>
+            <p class="font-semibold text-navy">NRA Global Excellence Award</p>
+            <p class="text-xs text-ink/70 mt-1">Global Recognition</p>
+          </div>
+          <div class="reveal luxury-card rounded-2xl bg-cream p-6 border border-navy/10">
+            <p class="text-gold text-xl mb-2">★</p>
+            <p class="font-semibold text-navy">Emirati Women's Day Awards</p>
+            <p class="text-xs text-ink/70 mt-1">Dubai • Universal Record Forum Global Award</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== AUTHOR OF BOOKS ===================== -->
+  <section id="books" class="py-24 px-6 bg-cream">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Author of Books</p>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-navy mt-2">
+          The Transformative Trios &amp; Latest Publication
+        </h2>
+        <p class="text-ink/80 mt-4 leading-relaxed">
+          Dr. Lissy Shajahan, a prolific author, has penned three highly influential books that offer practical guidance for personal and professional development, along with her latest publication.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="reveal luxury-card rounded-2xl bg-white p-7 border border-navy/10">
+          <p class="text-xs uppercase tracking-widest text-gold font-semibold">Book 01</p>
+          <h3 class="font-serif text-2xl font-bold text-navy mt-2 mb-3">Life Skills</h3>
+          <p class="text-sm text-ink/80 leading-relaxed">Provides a comprehensive roadmap for mastering essential life abilities.</p>
+        </div>
+        <div class="reveal luxury-card rounded-2xl bg-white p-7 border border-navy/10">
+          <p class="text-xs uppercase tracking-widest text-gold font-semibold">Book 02</p>
+          <h3 class="font-serif text-2xl font-bold text-navy mt-2 mb-3">Personal Branding</h3>
+          <p class="text-sm text-ink/80 leading-relaxed">Empowers individuals to create a distinctive and influential identity.</p>
+        </div>
+        <div class="reveal luxury-card rounded-2xl bg-white p-7 border border-navy/10">
+          <p class="text-xs uppercase tracking-widest text-gold font-semibold">Book 03</p>
+          <h3 class="font-serif text-2xl font-bold text-navy mt-2 mb-3">Shepreneur</h3>
+          <p class="text-sm text-ink/80 leading-relaxed">A source of inspiration and strategies for aspiring female entrepreneurs.</p>
+        </div>
+        <div class="reveal luxury-card rounded-2xl bg-navy text-white p-7 border border-gold/40">
+          <p class="text-xs uppercase tracking-widest text-gold font-semibold">Latest Publication</p>
+          <h3 class="font-serif text-2xl font-bold text-goldLight mt-2 mb-3">Make Life Beautiful Again</h3>
+          <p class="text-sm text-white/80 leading-relaxed">Valuable insights and actionable advice for those seeking to enhance their personal and professional growth.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONVOCATION & INITIUM 2026 GALLERY ===================== -->
+  <section class="py-20 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <p class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Convocation • INITIUM 2026</p>
+        <h2 class="font-serif text-3xl md:text-4xl font-bold text-navy mt-2">Years of Impact, Leadership &amp; Contribution</h2>
+        <p class="text-ink/80 mt-4 leading-relaxed">
+          Dr. Lissy Shajahan's journey is a powerful story of dedication, resilience, and continuous growth. From building a strong academic foundation with advanced qualifications in Psychology, Counseling, and Social Work to earning her Doctorate, she has consistently pushed boundaries to deepen her expertise.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="reveal img-frame rounded-3xl overflow-hidden shadow-lg border border-gold/25 aspect-[16/10] bg-navyLight">
+          <img src="media/5.jpg" alt="Dr. Lissy Shajahan Convocation" class="img-zoom w-full h-full object-cover object-top" />
+        </div>
+        <div class="reveal img-frame rounded-3xl overflow-hidden shadow-lg border border-gold/25 aspect-[16/10] bg-navyLight">
+          <img src="media/6.jpg" alt="INITIUM 2026 Convocation" class="img-zoom w-full h-full object-cover object-top" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT / FOOTER ===================== -->
+  <footer id="contact" class="bg-navy text-white pt-24 pb-12 px-6">
+    <div class="max-w-5xl mx-auto text-center reveal">
+      <p class="text-xs uppercase tracking-[0.28em] text-gold font-semibold">Transform Your Life</p>
+      <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold mt-3 gold-gradient-text">
+        Lead with Purpose
+      </h2>
+      <p class="text-white/75 text-base md:text-lg max-w-2xl mx-auto mt-5 leading-relaxed">
+        With the right guidance, every limitation becomes an opportunity. Begin your journey toward clarity, performance, and meaningful transformation.
+      </p>
+
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+        <a href="tel:+971585075630" class="rounded-2xl bg-navyLight border border-white/10 hover:border-gold/50 p-5 transition-all">
+          <p class="text-xs uppercase tracking-widest text-gold mb-1">UAE</p>
+          <p class="font-medium">+971 585075630</p>
+        </a>
+        <a href="tel:+918281049198" class="rounded-2xl bg-navyLight border border-white/10 hover:border-gold/50 p-5 transition-all">
+          <p class="text-xs uppercase tracking-widest text-gold mb-1">IND</p>
+          <p class="font-medium">+91 8281049198</p>
+        </a>
+        <a href="mailto:lissyshaj@gmail.com" class="rounded-2xl bg-navyLight border border-white/10 hover:border-gold/50 p-5 transition-all">
+          <p class="text-xs uppercase tracking-widest text-gold mb-1">Email</p>
+          <p class="font-medium break-all">lissyshaj@gmail.com</p>
+        </a>
+        <a href="https://www.lissyshajahan.com" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-navyLight border border-white/10 hover:border-gold/50 p-5 transition-all">
+          <p class="text-xs uppercase tracking-widest text-gold mb-1">Website</p>
+          <p class="font-medium">www.lissyshajahan.com</p>
+        </a>
+      </div>
+
+      <div class="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/55">
+        <p>© 2026 Dr. Lissy Shajahan. All rights reserved.</p>
+        <div class="flex items-center gap-5">
+          <span>Facebook</span>
+          <span>LinkedIn</span>
+          <span>Instagram</span>
+          <span>YouTube</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('nav-scrolled', window.scrollY > 40);
+    });
+
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.from('.hero-stagger', {
+        y: 26,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity'
+      });
+
+      gsap.utils.toArray('.reveal').forEach((el) => {
+        gsap.from(el, {
+          y: 26,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
+            once: true
+          }
+        });
+      });
+
+      document.querySelectorAll('.counter').forEach((counter) => {
+        const target = parseInt(counter.getAttribute('data-target'), 10);
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: target,
+          duration: 1.6,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: counter,
+            start: 'top 92%',
+            once: true
+          },
+          onUpdate: () => {
+            counter.textContent = Math.floor(obj.val);
+          }
+        });
+      });
+    }
+  </script>
+</body>
+</html>
